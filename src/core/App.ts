@@ -146,6 +146,12 @@ export class App {
     const endVolumeDrag = () => {
       this.draggingVolume = false;
     };
+    this.dom.volSlider.addEventListener('keydown', (e) => {
+      const step = { ArrowLeft: -0.1, ArrowDown: -0.1, ArrowRight: 0.1, ArrowUp: 0.1 }[e.key];
+      if (step === undefined) return;
+      e.preventDefault();
+      this.setVolume(this.audio.level + step);
+    });
     this.dom.volSlider.addEventListener('pointerup', endVolumeDrag);
     this.dom.volSlider.addEventListener('pointercancel', endVolumeDrag);
     this.dom.backwardBtn.addEventListener('click', () => this.prev());

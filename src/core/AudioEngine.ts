@@ -68,8 +68,9 @@ export class AudioEngine {
       this.src.onended = null;
       this.src.stop();
       this.src = null;
-      cancelAnimationFrame(this.rafId);
     }
+    cancelAnimationFrame(this.rafId);
+    this.buffer = null;
     this.standby = false;
     this.fetchBuffer(url);
   }
